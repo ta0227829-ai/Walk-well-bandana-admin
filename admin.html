@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Walk Well Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{font-family:Arial;background:#f2f2f2;padding:20px}
+.box{max-width:400px;margin:auto;background:#fff;padding:20px;border-radius:8px}
+input,button{width:100%;padding:10px;margin:8px 0}
+button{background:green;color:#fff;border:none;border-radius:5px}
+img{width:100px;margin:5px;border:2px solid #ddd}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="loginBox">
+<h3>Admin Login</h3>
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+
+<div class="box" id="adminBox" style="display:none">
+<h3>Gallery Upload</h3>
+
+<input type="file" accept="image/*" onchange="upload(this,'blackImg')">
+<input type="file" accept="image/*" onchange="upload(this,'whiteImg')">
+
+<img id="blackPreview">
+<img id="whitePreview">
+
+<button onclick="logout()">Logout</button>
+</div>
+
+<script>
+const ADMIN_USER="admin";
+const ADMIN_PASS="1234";
+
+if(localStorage.getItem("adminLogin")==="true") showAdmin();
+
+function login(){
+if(user.value===ADMIN_USER && pass.value===ADMIN_PASS){
+localStorage.setItem("adminLogin","true");
+showAdmin();
+}else alert("Wrong Login");
+}
+
+function showAdmin(){
+loginBox.style.display="none";
+adminBox.style.display="block";
+blackPreview.src=localStorage.getItem("blackImg");
+whitePreview.src=localStorage.getItem("whiteImg");
+}
+
+function upload(input,key){
+const r=new FileReader();
+r.onload=()=>{localStorage.setItem(key,r.result);showAdmin();}
+r.readAsDataURL(input.files[0]);
+}
+
+function logout(){
+localStorage.removeItem("adminLogin");
+location.reload();
+}
+</script>
+
+</body>
+</html>
